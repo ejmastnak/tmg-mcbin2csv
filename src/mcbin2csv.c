@@ -1,83 +1,9 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <inttypes.h>
+#include "mcbin2csv.h"
 
-#define FNAME_LEN (128)
-#define META_BUFSIZE (32)
-#define CHANNEL_BUFSIZE (32)
-#define CHANNEL_PREFIX ("FILE_LOG_")
-#define CHANNEL_PREFIX_LEN (9)
-#define CHANNEL_TIMESTAMP ("FILE_LOG_TIMESTAMP")
-#define CHANNEL_TIMESTAMP_LEN (18)
-
-typedef enum channel_id channel_id;
-enum channel_id {
-    TIMESTAMP,
-    BATVOLT,
-    SYSTEMP,
-    EXTRIG,
-    INAN01,
-    INAN02,
-    INAN03,
-    INAN04,
-    ACC1X,
-    ACC1Y,
-    ACC1Z,
-    GYR1X,
-    GYR1Y,
-    GYR1Z,
-    GYR1T,
-    MAG1X,
-    MAG1Y,
-    MAG1Z,
-    ACC2X,
-    ACC2Y,
-    ACC2Z,
-    CHECKSUM,
-    EOL,
-    NUM_CHANNELS,
-};
-
-typedef enum type_id type_id;
-enum type_id { UINT32, INT16, };
-
-typedef struct channel channel;
-struct channel {
-    char name[CHANNEL_BUFSIZE];
-    int enabled;
-    type_id type;
-    unsigned size;
-    double scale;
-    char* format;
-};
-
-channel channels[NUM_CHANNELS] = {
-    [TIMESTAMP] = {.name = "TIMESTAMP", .enabled = 0, .type = UINT32, .size = 4, .scale = 1.0e6, .format = "%.6f", },
-    [BATVOLT] = {.name = "BATVOLT", .enabled = 0, .type = INT16, .size = 2, .scale = 1000.0, .format = "%.3f", },
-    [SYSTEMP] = {.name = "SYSTEMP", .enabled = 0, .type = INT16, .size = 2, .scale = 256.0, .format = "%.3f", },
-    [EXTRIG] = {.name = "EXTRIG", .enabled = 0, .type = INT16, .size = 2, .scale = 1.0, .format = "%.0f", },
-    [INAN01] = {.name = "INAN01", .enabled = 0, .type = INT16, .size = 2, .scale = 1241.2, .format = "%.6f", },
-    [INAN02] = {.name = "INAN02", .enabled = 0, .type = INT16, .size = 2, .scale = 1241.2, .format = "%.6f", },
-    [INAN03] = {.name = "INAN03", .enabled = 0, .type = INT16, .size = 2, .scale = 1241.2, .format = "%.6f", },
-    [INAN04] = {.name = "INAN04", .enabled = 0, .type = INT16, .size = 2, .scale = 1241.2, .format = "%.6f", },
-    [ACC1X] = {.name = "ACC1X", .enabled = 0, .type = INT16, .size = 2, .scale = 2666.667, .format = "%.3f", },
-    [ACC1Y] = {.name = "ACC1Y", .enabled = 0, .type = INT16, .size = 2, .scale = 2666.667, .format = "%.3f", },
-    [ACC1Z] = {.name = "ACC1Z", .enabled = 0, .type = INT16, .size = 2, .scale = 2666.667, .format = "%.3f", },
-    [GYR1X] = {.name = "GYR1X", .enabled = 0, .type = INT16, .size = 2, .scale = 14.376, .format = "%.3f", },
-    [GYR1Y] = {.name = "GYR1Y", .enabled = 0, .type = INT16, .size = 2, .scale = 14.376, .format = "%.3f", },
-    [GYR1Z] = {.name = "GYR1Z", .enabled = 0, .type = INT16, .size = 2, .scale = 14.376, .format = "%.3f", },
-    [GYR1T] = {.name = "GYR1T", .enabled = 0, .type = INT16, .size = 2, .scale = 1.0, .format = "%.3f", },
-    [MAG1X] = {.name = "MAG1X", .enabled = 0, .type = INT16, .size = 2, .scale = 1.0, .format = "%.3f", },
-    [MAG1Y] = {.name = "MAG1Y", .enabled = 0, .type = INT16, .size = 2, .scale = 1.0, .format = "%.3f", },
-    [MAG1Z] = {.name = "MAG1Z", .enabled = 0, .type = INT16, .size = 2, .scale = 1.0, .format = "%.3f", },
-    [ACC2X] = {.name = "ACC2X", .enabled = 0, .type = INT16, .size = 2, .scale = 16000.0, .format = "%.3f", },
-    [ACC2Y] = {.name = "ACC2Y", .enabled = 0, .type = INT16, .size = 2, .scale = 16000.0, .format = "%.3f", },
-    [ACC2Z] = {.name = "ACC2Z", .enabled = 0, .type = INT16, .size = 2, .scale = 16000.0, .format = "%.3f", },
-    [CHECKSUM] = {.name = "CHECKSUM", .enabled = 0, .type = INT16, .size = 2, .scale = 1.0, .format = "%.0f", },
-    [EOL] = {.name = "EOL", .enabled = 0, .type = INT16, .size = 2, .scale = 1.0, .format = "%.0f", },
-};
-
+/**
+ * Reads metadata file, determines which channels are enabled, and returns the
+ * number of bytes in a frame of measurement data. corresponding byte format of
+ */
 int parse_frame_format(char* fname) {
     size_t bytes_per_frame = 0;
 
@@ -124,21 +50,7 @@ static int is_little_endian() {
     return *endian_ptr == 1;
 }
 
-int main(int argc, char* argv[argc]) {
-    if (!is_little_endian()) {
-        fputs("This program only works on little-endian machines. Exiting.\n", stderr);
-        return EXIT_FAILURE;
-    }
-
-    if (argc != 4) {
-        fputs("Error: incorrect number of command line arguments.\n", stderr);
-        fputs("Usage: mcbin2csv measurement.bin measurement.meta output.csv", stderr);
-    }
-
-    char* bin_fname = argv[1];
-    char* meta_fname = argv[2];
-    char* out_fname = argv[3];
-
+int parse(char* bin_fname, char* meta_fname, char* out_fname) {
     int exitcode = EXIT_SUCCESS;
     uint8_t* row = (void*)0;
     FILE* fp_in = (void*)0;
@@ -173,6 +85,7 @@ int main(int argc, char* argv[argc]) {
     rewind(fp_in);
 
     // Print CSV header
+    fprintf(fp_out, "# ");
     for (size_t c = 0; c < last_channel; c++) {
         if (channels[c].enabled) fprintf(fp_out, "%s,", channels[c].name);
     }
@@ -214,4 +127,23 @@ cleanup:
     if (fp_out) fclose(fp_out);
     free(row);
     return exitcode;
+}
+
+int main(int argc, char* argv[argc]) {
+    if (!is_little_endian()) {
+        fputs("This program only works on little-endian machines. Exiting.\n", stderr);
+        return EXIT_FAILURE;
+    }
+
+    if (argc != 4) {
+        fputs("Error: incorrect number of command line arguments.\n", stderr);
+        fputs("Usage: mcbin2csv measurement.bin measurement.meta output.csv\n", stderr);
+        return EXIT_FAILURE;
+    }
+
+    char* bin_fname = argv[1];
+    char* meta_fname = argv[2];
+    char* out_fname = argv[3];
+
+    return parse(bin_fname, meta_fname, out_fname);
 }

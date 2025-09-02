@@ -4,7 +4,7 @@ TIMESTAMP:
   type: "uint32"
   struct_format: "I"
   scale: 1000000
-  print_format: "%.0f"
+  print_format: "%.6f"
 BATVOLT:
   channel: 2
   description: "Battery voltage in volts"
