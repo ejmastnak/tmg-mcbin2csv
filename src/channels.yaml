@@ -1,0 +1,161 @@
+TIMESTAMP:
+  channel: 1
+  description: "Timestamp"
+  type: "uint32"
+  struct_format: "I"
+  scale: 1000000
+  print_format: "%.0f"
+BATVOLT:
+  channel: 2
+  description: "Battery voltage in volts"
+  type: "int16"
+  struct_format: "h"
+  scale: 1000
+  print_format: "%.3f"
+SYSTEMP:
+  channel: 3
+  description: "Sensor temperature in degrees celcius"
+  type: "int16"
+  struct_format: "h"
+  scale: 256
+  print_format: "%.3f"
+EXTRIG:
+  channel: 4
+  description: "Trigger; values are 0 or 1"
+  type: "int16"
+  struct_format: "h"
+  scale: 1
+  print_format: "%.0f"
+INAN01:
+  channel: 5
+  description: "MC (analog input) channel 1"
+  type: "int16"
+  struct_format: "h"
+  scale: 1241.212
+  print_format: "%.3f"
+INAN02:
+  channel: 6
+  description: "MC (analog input) channel 2"
+  type: "int16"
+  struct_format: "h"
+  scale: 1241.212
+  print_format: "%.3f"
+INAN03:
+  channel: 7
+  description: "MC (analog input) channel 3"
+  type: "int16"
+  struct_format: "h"
+  scale: 1241.212
+  print_format: "%.3f"
+INAN04:
+  channel: 8
+  description: "MC (analog input) channel 4"
+  type: "int16"
+  struct_format: "h"
+  scale: 1241.212
+  print_format: "%.3f"
+ACC1X:
+  channel: 9
+  description: "Accelerometer 1 x-axis"
+  type: "int16"
+  struct_format: "h"
+  scale: 2666.667
+  print_format: "%.3f"
+ACC1Y:
+  channel: 10
+  description: "Accelerometer 1 y-axis"
+  type: "int16"
+  struct_format: "h"
+  scale: 2666.667
+  print_format: "%.3f"
+ACC1Z:
+  channel: 11
+  description: "Accelerometer 1 z-axis"
+  type: "int16"
+  struct_format: "h"
+  scale: 2666.667
+  print_format: "%.3f"
+GYR1X:
+  channel: 12
+  description: "Gyroscope x-axis"
+  type: "int16"
+  struct_format: "h"
+  scale: 14.376
+  print_format: "%.3f"
+GYR1Y:
+  channel: 13
+  description: "Gyroscope y-axis"
+  type: "int16"
+  struct_format: "h"
+  scale: 14.376
+  print_format: "%.3f"
+GYR1Z:
+  channel: 14
+  description: "Gyroscope z-axis"
+  type: "int16"
+  struct_format: "h"
+  scale: 14.376
+  print_format: "%.3f"
+GYR1T:
+  channel: 15
+  description: "Unknown gyroscope value"
+  type: "int16"
+  struct_format: "h"
+  scale: 14.376
+  print_format: "%.3f"
+MAG1X:
+  channel: 16
+  description: "Magnetometer x-axis"
+  type: "int16"
+  struct_format: "h"
+  scale: 1
+  print_format: "%.3f"
+MAG1Y:
+  channel: 16
+  description: "Magnetometer y-axis"
+  type: "int16"
+  struct_format: "h"
+  scale: 1
+  print_format: "%.3f"
+MAG1Z:
+  channel: 18
+  description: "Magnetometer z-axis"
+  type: "int16"
+  struct_format: "h"
+  scale: 1
+  print_format: "%.3f"
+ACC2X:
+  channel: 19
+  description: "Accelerometer 2 x-axis"
+  type: "int16"
+  struct_format: "h"
+  scale: 16000
+  print_format: "%.3f"
+ACC2Y:
+  channel: 20
+  description: "Accelerometer 2 y-axis"
+  type: "int16"
+  struct_format: "h"
+  scale: 16000
+  print_format: "%.3f"
+ACC2Z:
+  channel: 21
+  description: "Accelerometer 2 z-axis"
+  type: "int16"
+  struct_format: "h"
+  scale: 16000
+  print_format: "%.3f"
+CHECKSUM:
+  channel: 22
+  description: "Checksum"
+  type: "uint16"
+  struct_format: "H"
+  scale: 1
+  print_format: "%.0f"
+ENDMARKER:
+  channel: 23
+  description: "2-byte hardcoded value indicating end of record"
+  type: "uint16"
+  struct_format: "H"
+  scale: 1
+  print_format: "%.0f"

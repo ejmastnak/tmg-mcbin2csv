@@ -1,0 +1,5 @@
+let $VIFM_CONTEXT = expand('%d')
+
+nnoremap ;ss :cd $VIFM_CONTEXT/src<CR>
+nnoremap ;dd :cd $VIFM_CONTEXT/data<CR>
+nnoremap ;oo :cd $VIFM_CONTEXT/out<CR>
